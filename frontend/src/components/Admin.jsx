@@ -1,4 +1,3 @@
-import axios from "axios"
 import { useEffect, useState } from "react"
 import api from "../api.js"
 
@@ -8,7 +7,7 @@ const Admin = ({ onNavigate }) => {
 
     useEffect(() => {
         Promise.all([
-            axios.get("http://localhost:3000/api/posts"),
+            api.get("/posts"),
             api.get("/tasks"),
         ])
             .then(([postsResponse, tasksResponse]) => {

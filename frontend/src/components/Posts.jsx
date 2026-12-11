@@ -1,7 +1,5 @@
-import axios from "axios"
 import { useEffect, useState } from "react"
-
-const API_URL = "http://localhost:3000/api/posts"
+import api from "../api.js"
 
 const Posts = () => {
     const [posts, setPosts] = useState([])
@@ -12,12 +10,12 @@ const Posts = () => {
 
     useEffect(() => {
         let active = true
-        axios.get(API_URL)
+        api.get("/posts")
             .then(response => {
                 if (active) setPosts(response.data)
             })
             .catch(() => {
-                if (active) setError("Could not load posts. Make sure the backend is running on http://localhost:3000.")
+                if (active) setError("Could not load posts. Make sure the backend is running.")
             })
             .finally(() => {
                 if (active) setLoading(false)
@@ -32,8 +30,8 @@ const Posts = () => {
         setError("")
         try {
             const response = editingId
-                ? await axios.put(`${API_URL}/${editingId}`, form)
-                : await axios.post(API_URL, form)
+                ? await api.put(`/posts/${editingId}`, form)
+                : await api.post("/posts", form)
             setPosts(response.data.posts)
             setForm({ title: "", content: "", author: "" })
             setEditingId(null)
@@ -51,7 +49,7 @@ const Posts = () => {
     const deletePost = async id => {
         setError("")
         try {
-            const response = await axios.delete(`${API_URL}/${id}`)
+            const response = await api.delete(`/posts/${id}`)
             setPosts(response.data.posts)
             if (editingId === id) {
                 setEditingId(null)

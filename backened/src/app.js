@@ -23,7 +23,15 @@ export default function createApp({ workspaceHandler } = {}) {
         next();
     });
 
-    app.get("/api/health", (req, res) => {
+    app.get(["/api", "/api/"], (_req, res) => {
+        res.json({
+            application: "PulseWorks AI",
+            status: "running",
+            health: "/api/health",
+        });
+    });
+
+    app.get("/api/health", (_req, res) => {
         res.json({
             application: "PulseWorks AI",
             status: "running"
